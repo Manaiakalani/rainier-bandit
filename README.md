@@ -13,8 +13,6 @@
 
 Jimothy is a free, open source desktop mascot and virtual pet. He lives on your taskbar. He breathes, sits, naps, talks, and wanders the bottom of the screen when you let him. Empty pixels fall through to the desktop. The pet window stays unfocused, so the app you were using keeps the keyboard. No dock icon.
 
-Made with &lt;3 in Seattle.
-
 ## Features
 
 - **Jacket or fur**, in small, medium, or large
