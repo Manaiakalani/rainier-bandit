@@ -2,6 +2,10 @@
   <img src="docs/screenshots/jimothy-drizzle.gif" width="720" alt="Jimothy, a Seattle desktop pet raccoon, walks across a rainy desktop, waves, and talks about coffee and drizzle">
 </p>
 
+<p align="center">
+  <img src="src/assets/icons/jimothy-1024.png" width="96" alt="Jimothy the raccoon logo">
+</p>
+
 <h1 align="center">Jimothy</h1>
 
 <p align="center">
