@@ -78,7 +78,16 @@ npm start
 
 `npm run dev` is the same build with detached DevTools (`--dev`). `npm run typecheck` and `npm run lint` cover the TypeScript and Biome checks. `npm run verify` runs those, the unit tests, and a full build. `npm run smoke` launches the real app on a display (or `xvfb-run`) and checks that the overlay stays unfocused, draws a sprite, and opens settings.
 
-Set `JIMOTHY_USER_DATA` to keep his settings in a different folder. GitHub Actions runs the same typecheck, lint, unit tests, smoke test, and unpacked package.
+### Environment variables
+
+| Variable | Used by | Purpose |
+| --- | --- | --- |
+| `JIMOTHY_USER_DATA` | the app | Keep Jimothy's settings in a different folder instead of the default user-data path |
+| `JIMOTHY_SPRITE_IMAGES` | `npm run pack:sprites` | Override the source-image directory for sprite packing |
+| `JIMOTHY_REDO_SHEETS` | `node scripts/pack-redo-walk.js` | Override the animation-sheet output directory |
+| `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD`, `APPLE_TEAM_ID`, `CSC_LINK`, `CSC_KEY_PASSWORD` | `npm run dist:mac` | Sign and notarize the macOS build (see Package) |
+
+CI (`.github/workflows/ci.yml`) runs the same typecheck, lint, unit tests, and build on every push and pull request, then `xvfb-run -a npm run smoke` and an unpacked `electron-builder --dir` package.
 
 ## Package
 
@@ -109,12 +118,28 @@ src/preload/       Isolated bridge
 src/renderer/      Pet overlay and settings
 src/shared/        Types, settings, layout math
 src/assets/sprites Jacketed and non-jacketed 512 px sheets
+scripts/           Build, sprite-packing, screenshot, smoke, and test helpers
+docs/              Diagrams, screenshots, and HTML previews
 ```
 
 Live sheets are 512 by 512 pixel cells: idle, walk, run, wave, sit, sleep, jump, and celebrate. Walk and run play the full 8-pose strip. Only these live sheets and the icons are included in packaged apps.
 
-The legacy sprite-packing scripts read source art from the ignored `src/assets/sprites/_work/` directory. Set `JIMOTHY_SPRITE_IMAGES` to override the source-image directory for `npm run pack:sprites`, or `JIMOTHY_REDO_SHEETS` to override the animation-sheet directory for `node scripts/pack-redo-walk.js`.
+The legacy sprite-packing scripts read source art from the ignored `src/assets/sprites/_work/` directory (not included in this repository). Set `JIMOTHY_SPRITE_IMAGES` to override the source-image directory for `npm run pack:sprites`, or `JIMOTHY_REDO_SHEETS` to override the animation-sheet directory for `node scripts/pack-redo-walk.js`.
+
+## Known limitations & troubleshooting
+
+- **Unsigned macOS builds are blocked by Gatekeeper.** Without the signing
+  variables above, the DMG still builds but macOS refuses to open it until a
+  Developer ID signs (and notarizes) it.
+- **Build installers on the target platform.** `dist:win` must run on Windows
+  and `dist:mac` on a Mac; `npm run pack` produces an unpacked app for the
+  machine you are on.
+- **The smoke test needs a display.** On a headless Linux box, run it under
+  `xvfb-run -a npm run smoke`, the way CI does.
+- **Sprite source art is not in the repo.** The packing scripts expect the
+  ignored `src/assets/sprites/_work/` directory, so repacking sprites needs
+  your own source images.
 
 ## License
 
-MIT. Jimothy does not ship game assets, CD keys, or anything that is not his own raccoon.
+MIT — see [LICENSE](LICENSE). Jimothy does not ship game assets, CD keys, or anything that is not his own raccoon.
