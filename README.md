@@ -111,7 +111,9 @@ src/shared/        Types, settings, layout math
 src/assets/sprites Jacketed and non-jacketed 512 px sheets
 ```
 
-Live sheets are 512 by 512 pixel cells: idle, walk, run, wave, sit, sleep, jump, and celebrate. Walk and run play the full 8-pose strip. `no_jacket/` is unused inventory.
+Live sheets are 512 by 512 pixel cells: idle, walk, run, wave, sit, sleep, jump, and celebrate. Walk and run play the full 8-pose strip. Only these live sheets and the icons are included in packaged apps.
+
+The legacy sprite-packing scripts read source art from the ignored `src/assets/sprites/_work/` directory. Set `JIMOTHY_SPRITE_IMAGES` to override the source-image directory for `npm run pack:sprites`, or `JIMOTHY_REDO_SHEETS` to override the animation-sheet directory for `node scripts/pack-redo-walk.js`.
 
 ## License
 

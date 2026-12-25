@@ -4,14 +4,15 @@ const path = require('node:path');
 const sharp = require('sharp');
 
 const SIZE = 512;
-const IMG = path.join(
-  process.env.USERPROFILE || '',
-  '.grok',
-  'sessions',
-  'C%3A%5CUsers%5Cmanai',
-  '01a09cdc-dc2b-7843-bd4e-1a5bb4ed52d8',
-  'images',
-);
+const IMG = path.resolve(process.env.JIMOTHY_SPRITE_IMAGES || path.join(
+  __dirname,
+  '..',
+  'src',
+  'assets',
+  'sprites',
+  '_work',
+  'source-images',
+));
 const LOCK = path.join(__dirname, '..', 'src', 'assets', 'sprites', '_work', 'lock');
 const OUT = path.join(__dirname, '..', 'src', 'assets', 'sprites');
 

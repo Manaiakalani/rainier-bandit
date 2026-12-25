@@ -43,7 +43,7 @@ Idle, walk, run, and sleep are authored loops. Wave, sit, jump, and celebrate pl
 ## Sprite contract
 
 - Format: `web_grid_512` horizontal strips, 512×512 cells, standing feet on source row 470, drawn so those feet sit on the canvas floor.
-- Live styles: `jacketed` and `non-jacketed` share one body. `no_jacket/` is unused inventory.
+- Live styles: `jacketed` and `non-jacketed` share one body.
 - Hit-testing reads the post-render alpha mask so click-through matches what is on screen.
 
 ## Anti-references

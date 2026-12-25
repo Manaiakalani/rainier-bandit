@@ -5,9 +5,15 @@ const sharp = require('sharp');
 
 const SIZE = 256;
 const FRAMES = 8;
-const SRC_ROOT = path.join(
-  'C:/Users/manai/Downloads/Jimothy-Desktop-Sprite-Pack-Redo/jimothy-desktop-pack/animation-sheets',
-);
+const SRC_ROOT = path.resolve(process.env.JIMOTHY_REDO_SHEETS || path.join(
+  __dirname,
+  '..',
+  'src',
+  'assets',
+  'sprites',
+  '_work',
+  'redo-animation-sheets',
+));
 const DST_ROOT = path.join(__dirname, '..', 'src', 'assets', 'sprites');
 
 function matte(data, width, height) {
