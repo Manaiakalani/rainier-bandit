@@ -15,7 +15,14 @@
 
 <p align="center">Windows tray · macOS menu bar · click-through · no accounts</p>
 
-Jimothy is a free, open source desktop mascot and virtual pet. He lives on your taskbar. He breathes, sits, naps, talks, and wanders the bottom of the screen when you let him. Empty pixels fall through to the desktop. The pet window stays unfocused, so the app you were using keeps the keyboard. No dock icon.
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT" /></a>
+  <a href="https://github.com/Manaiakalani/rainier-bandit/actions/workflows/ci.yml"><img src="https://github.com/Manaiakalani/rainier-bandit/actions/workflows/ci.yml/badge.svg" alt="CI workflow" /></a>
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey" alt="Platforms: Windows and macOS" />
+  <a href="https://github.com/Manaiakalani/rainier-bandit/releases/latest"><img src="https://img.shields.io/github/v/release/Manaiakalani/rainier-bandit" alt="Latest release" /></a>
+</p>
+
+Jimothy is a free, open source desktop mascot and virtual pet for Windows and macOS, with speech bubbles, a click-through overlay, and no accounts or telemetry. He lives on your taskbar. He breathes, sits, naps, talks, and wanders the bottom of the screen when you let him. Empty pixels fall through to the desktop. The pet window stays unfocused, so the app you were using keeps the keyboard. No dock icon.
 
 ## Features
 
@@ -139,6 +146,10 @@ The legacy sprite-packing scripts read source art from the ignored `src/assets/s
 - **Sprite source art is not in the repo.** The packing scripts expect the
   ignored `src/assets/sprites/_work/` directory, so repacking sprites needs
   your own source images.
+
+## Contributing
+
+Issues and pull requests are welcome. Read [AGENTS.md](AGENTS.md) for the architecture and security constraints, run `npm run verify` before opening a PR, and run `npm run smoke` when your change touches the overlay, tray, or settings window. Please report security problems privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 

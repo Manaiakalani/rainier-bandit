@@ -20,6 +20,14 @@
     "macos"
   ],
   "main": "dist/main/main.js",
+  "homepage": "https://github.com/Manaiakalani/rainier-bandit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Manaiakalani/rainier-bandit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Manaiakalani/rainier-bandit/issues"
+  },
   "author": "Manaiakalani",
   "license": "MIT",
   "engines": {
