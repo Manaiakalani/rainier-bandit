@@ -57,9 +57,9 @@
     "dist:mac": "npm run build && electron-builder --mac"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
+    "@biomejs/biome": "^2.6.12",
     "@types/node": "^22.20.8",
-    "electron": "^45.8.1",
+    "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
     "playwright": "^1.66.1",
